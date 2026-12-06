@@ -16,6 +16,7 @@ Extracted verbatim from `AGENTS.md`.
 gjsify foreach -A check                     # type-check everything (-A includes private workspaces)
 gjsify workspace troedler-cli build         # both bundles
 gjsify workspace troedler-cli build:app     # → app/dist/troedler-app.gjs.mjs (the GUI)
+gjsify workspace troedler-cli build:app:dev # development profile: id eu.jumplink.Troedler.Devel, own data dirs (troedler-devel), "(Dev)" name, git-describe version; run with start:app:dev, package with ship:dev
 gjsify workspace troedler-cli test          # @gjsify/unit, on gjs AND node
 gjsify run app/dist/troedler.gjs.mjs check
 ```

@@ -17,6 +17,7 @@ import ratelimit from './unit/compliance/ratelimit.test.ts';
 import image from './unit/compliance/image.test.ts';
 
 import storePaths from './unit/store/paths.test.ts';
+import buildProfileTest from './unit/store/build-profile.test.ts';
 import store from './unit/store/store.test.ts';
 import config from './unit/store/config.test.ts';
 
@@ -46,6 +47,7 @@ run({
   ratelimit,
   image,
   storePaths,
+  buildProfileTest,
   store,
   config,
   ebay,
