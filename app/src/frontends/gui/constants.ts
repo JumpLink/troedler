@@ -1,8 +1,15 @@
-/** Identity of the native app. The id doubles as the icon name and the D-Bus name. */
-export const APP_ID = 'eu.jumplink.Troedler';
-export const APP_NAME = 'Trödler';
+import { APP_ID_NOW, buildProfile, builtVersion } from '@troedler/store';
 
-export { VERSION as APP_VERSION } from '../../core/runtime.ts';
+import { VERSION } from '../../core/runtime.ts';
+
+/**
+ * Identity of the native app. The id doubles as the icon name and the D-Bus name. Under
+ * `gjsify build --profile development` the id is `<id>.Devel`, the name carries ` (Dev)` and the
+ * version is the git describe (`packages/store/src/build-profile.ts`).
+ */
+export const APP_ID = APP_ID_NOW;
+export const APP_NAME = buildProfile === 'development' ? 'Trödler (Dev)' : 'Trödler';
+export const APP_VERSION = builtVersion ?? VERSION;
 
 /**
  * Env-var prefix for the devtools hooks `@gjsify/adwaita-app` reads.

@@ -6,6 +6,10 @@
  * repo is public. `.gitignore` is the second line of defence; not writing here
  * is the first, and it lives in this file.
  *
+ * **The directory name is the build profile's** (`troedler`, or `troedler-devel` for
+ * `gjsify build --profile development`, `build-profile.ts`); a trailing `name` argument lets a test say
+ * which build it is.
+ *
  * Every function takes `env` as a parameter rather than reading `process.env`
  * directly. That is what makes them testable, and it is why the tests can
  * prove the XDG fallbacks without touching a real home directory.
@@ -14,6 +18,8 @@
 import { homedir } from 'node:os';
 import { join } from 'node:path';
 
+import { DIR_NAME_NOW } from './build-profile.ts';
+
 type Env = Record<string, string | undefined>;
 
 function xdg(env: Env, variable: string, fallback: string[]): string {
@@ -21,20 +27,20 @@ function xdg(env: Env, variable: string, fallback: string[]): string {
   return explicit && explicit.startsWith('/') ? explicit : join(homedir(), ...fallback);
 }
 
-export function dataDir(env: Env = process.env): string {
-  return env.TROEDLER_DATA_DIR?.trim() || join(xdg(env, 'XDG_DATA_HOME', ['.local', 'share']), 'troedler');
+export function dataDir(env: Env = process.env, name: string = DIR_NAME_NOW): string {
+  return env.TROEDLER_DATA_DIR?.trim() || join(xdg(env, 'XDG_DATA_HOME', ['.local', 'share']), name);
 }
 
-export function configDir(env: Env = process.env): string {
-  return env.TROEDLER_CONFIG_DIR?.trim() || join(xdg(env, 'XDG_CONFIG_HOME', ['.config']), 'troedler');
+export function configDir(env: Env = process.env, name: string = DIR_NAME_NOW): string {
+  return env.TROEDLER_CONFIG_DIR?.trim() || join(xdg(env, 'XDG_CONFIG_HOME', ['.config']), name);
 }
 
-export function cacheDir(env: Env = process.env): string {
-  return env.TROEDLER_CACHE_DIR?.trim() || join(xdg(env, 'XDG_CACHE_HOME', ['.cache']), 'troedler');
+export function cacheDir(env: Env = process.env, name: string = DIR_NAME_NOW): string {
+  return env.TROEDLER_CACHE_DIR?.trim() || join(xdg(env, 'XDG_CACHE_HOME', ['.cache']), name);
 }
 
-export function configPath(env: Env = process.env): string {
-  return env.TROEDLER_CONFIG?.trim() || join(configDir(env), 'config.json');
+export function configPath(env: Env = process.env, name: string = DIR_NAME_NOW): string {
+  return env.TROEDLER_CONFIG?.trim() || join(configDir(env, name), 'config.json');
 }
 
 /**
@@ -47,8 +53,8 @@ export function configPath(env: Env = process.env): string {
  * before handing the name over, which makes passing one the safe spelling in
  * both directions.
  */
-export function dbPath(env: Env = process.env): string {
+export function dbPath(env: Env = process.env, name: string = DIR_NAME_NOW): string {
   const explicit = env.TROEDLER_DB_PATH?.trim();
   if (explicit) return explicit.endsWith('.db') ? explicit : `${explicit}.db`;
-  return join(dataDir(env), 'index.db');
+  return join(dataDir(env, name), 'index.db');
 }
